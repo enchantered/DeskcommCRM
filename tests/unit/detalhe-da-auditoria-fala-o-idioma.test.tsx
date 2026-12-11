@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuditDetailClient } from "@/app/admin/(protected)/audit/[entryId]/_client";
 import { IdiomaProvider } from "@/lib/i18n/IdiomaProvider";
 
+const LONG_USER_AGENT =
+  "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+
 vi.mock("@/hooks/useAdminAuditEntry", () => ({
   useAdminAuditEntry: () => ({
     data: {
@@ -21,7 +24,8 @@ vi.mock("@/hooks/useAdminAuditEntry", () => ({
           acting_as_platform_admin: false,
           bypassed_rls: true,
           actor_ip: "203.0.113.7",
-          actor_user_agent: "Mozilla/5.0",
+          actor_user_agent:
+            "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
         },
         tenant: null,
         actor: null,
@@ -124,8 +128,15 @@ describe("detalhe da auditoria: o quadro de dados extras fala o idioma da tela",
       screen.getAllByText("44444444-4444-4444-8444-444444444444").length,
     ).toBeGreaterThan(0);
     expect(screen.getByText("203.0.113.7")).toBeInTheDocument();
-    expect(screen.getByText("Mozilla/5.0")).toBeInTheDocument();
+    expect(screen.getByText(LONG_USER_AGENT)).toBeInTheDocument();
     // `bypassed_rls: true` continua virando o "Sim" traduzido, nunca "true".
     expect(screen.getByText("Sim")).toBeInTheDocument();
+  });
+
+  it("o User-Agent longo mantém min-w-0 e truncate para não alargar a coluna", () => {
+    renderDetail("pt-BR");
+    const valueEl = screen.getByText(LONG_USER_AGENT);
+    expect(valueEl).toHaveClass("min-w-0", "truncate");
+    expect(valueEl.closest(".grid > div")).toHaveClass("min-w-0");
   });
 });
