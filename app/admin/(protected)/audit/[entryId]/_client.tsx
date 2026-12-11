@@ -131,7 +131,7 @@ export function AuditDetailClient({ entryId }: AuditDetailClientProps) {
       {/* Body — 2 columns */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Metadata JSON viewer */}
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <h2 className="text-sm font-medium">{t("Metadados")}</h2>
           <pre className="overflow-auto rounded-md border bg-muted/40 p-4 text-xs leading-relaxed">
             {JSON.stringify(entry.metadata, null, 2)}
@@ -228,7 +228,7 @@ function Row({
     <div className="flex gap-2">
       <span className="w-28 shrink-0 text-muted-foreground">{label}</span>
       <span
-        className={`flex-1 break-all ${mono ? "font-mono" : ""} ${truncate ? "truncate" : ""}`}
+        className={`min-w-0 flex-1 break-all ${mono ? "font-mono" : ""} ${truncate ? "truncate" : ""}`}
         title={value}
       >
         {value}
